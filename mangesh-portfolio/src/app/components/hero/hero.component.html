@@ -1,0 +1,96 @@
+<section id="hero" class="hero">
+    <!-- Animated background -->
+    <div class="hero-bg" [class.day]="!isDark()" [class.night]="isDark()">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+
+        <!-- Night: Stars -->
+        @if (isDark()) {
+        <div class="stars-container">
+            @for (i of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]; track i) {
+            <div class="star" [attr.data-i]="i"></div>
+            }
+            <div class="shooting-star"></div>
+        </div>
+        }
+
+        <!-- Day: Sun rays -->
+        @if (!isDark()) {
+        <div class="sun-container">
+            <div class="sun">
+                <div class="sun-core"></div>
+                <div class="sun-rays"></div>
+            </div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+        }
+    </div>
+
+    <div class="hero-content container">
+        <div class="hero-badge" appScrollAnimate animationDelay="0ms">
+            <span class="badge-dot"></span>
+            Available for new opportunities
+        </div>
+
+        <h1 class="hero-title" appScrollAnimate animationDelay="100ms">
+            Hi, I'm <span class="gradient-text">Mangesh Sawant</span>
+        </h1>
+
+        <p class="hero-subtitle" appScrollAnimate animationDelay="200ms">
+            Full Stack Developer <span class="accent">(MEAN)</span>
+        </p>
+
+        <p class="hero-description" appScrollAnimate animationDelay="300ms">
+            I build scalable, high-performance web applications using Angular, TypeScript,
+            Node.js, and MongoDB. Passionate about reusable component architecture,
+            RESTful API design, and performance optimization.
+        </p>
+
+        <div class="hero-actions" appScrollAnimate animationDelay="400ms">
+            <button class="btn-primary" (click)="scrollToContact()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+                Get In Touch
+            </button>
+            <button class="btn-outline" (click)="scrollToProjects()">
+                View My Work
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="hero-stats" appScrollAnimate animationDelay="500ms">
+            <div class="stat">
+                <span class="stat-number">3+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">4+</span>
+                <span class="stat-label">Projects Delivered</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-number">35%</span>
+                <span class="stat-label">Bundle Size Reduced</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="mouse">
+            <div class="wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+    </div>
+</section>

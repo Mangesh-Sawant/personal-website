@@ -1,0 +1,37 @@
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-header" appScrollAnimate>
+            <span class="section-label">Projects</span>
+            <h2 class="section-title">Featured Work</h2>
+            <p class="section-subtitle">Production-level projects I've built and contributed to</p>
+        </div>
+
+        <div class="projects-grid">
+            @for (project of projects; track project.title; let i = $index) {
+            <div class="project-card" appScrollAnimate [animationDelay]="(i * 200) + 'ms'">
+                <div class="project-accent" [style.background]="project.color"></div>
+                <div class="project-content">
+                    <div class="project-header">
+                        <h3 class="project-title">{{ project.title }}</h3>
+                        <a [href]="project.liveUrl" target="_blank" rel="noopener" class="project-link"
+                            title="Visit Live Site">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="project-description">{{ project.description }}</p>
+                    <div class="project-tech">
+                        @for (tech of project.tech; track tech) {
+                        <span class="tech-tag">{{ tech }}</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>

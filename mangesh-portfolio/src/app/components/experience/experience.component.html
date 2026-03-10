@@ -1,0 +1,35 @@
+<section id="experience" class="section">
+    <div class="container">
+        <div class="section-header" appScrollAnimate>
+            <span class="section-label">Experience</span>
+            <h2 class="section-title">Where I've Worked</h2>
+        </div>
+
+        <div class="timeline">
+            @for (exp of experiences; track exp.period; let i = $index) {
+            <div class="timeline-item" appScrollAnimate [animationDelay]="(i * 200) + 'ms'">
+                <div class="timeline-marker">
+                    <div class="marker-dot"></div>
+                    @if (i < experiences.length - 1) { <div class="marker-line">
+                </div>
+                }
+            </div>
+            <div class="timeline-card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-role">{{ exp.title }}</h3>
+                        <p class="card-company">{{ exp.company }}, {{ exp.location }}</p>
+                    </div>
+                    <span class="card-period">{{ exp.period }}</span>
+                </div>
+                <ul class="card-highlights">
+                    @for (hl of exp.highlights; track hl) {
+                    <li>{{ hl }}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+        }
+    </div>
+    </div>
+</section>

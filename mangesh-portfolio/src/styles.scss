@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens (Dark – default) ── */
+:root {
+  /* Palette */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #1a1a2e;
+  --bg-card-hover: #222240;
+  --bg-glass: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b8;
+  --text-muted: #6a6a82;
+
+  --accent-start: #00d2ff;
+  --accent-end: #7b2ff7;
+  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  --accent-gradient-h: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+
+  --success: #00e676;
+  --glow: 0 0 30px rgba(0, 210, 255, 0.15);
+
+  /* Semantic – borders / surfaces / shadows */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-hover: rgba(0, 210, 255, 0.12);
+  --tag-bg: rgba(255, 255, 255, 0.05);
+  --tag-border: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.03);
+  --shadow-card: rgba(0, 0, 0, 0.3);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --nav-scrolled-bg: rgba(10, 10, 15, 0.85);
+  --scrollbar-track: var(--bg-primary);
+
+  /* Typography */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-main);
+
+  /* Spacing */
+  --section-pad-y: 120px;
+  --container-max: 1200px;
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 0.6s;
+}
+
+/* ── Light-theme overrides ── */
+html.light-theme {
+  --bg-primary: #f5f5fa;
+  --bg-secondary: #eaeaf2;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f0f8;
+  --bg-glass: rgba(0, 0, 0, 0.03);
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #555570;
+  --text-muted: #8888a0;
+
+  --glow: 0 0 20px rgba(0, 210, 255, 0.10);
+
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 210, 255, 0.25);
+  --tag-bg: rgba(0, 0, 0, 0.04);
+  --tag-border: rgba(0, 0, 0, 0.10);
+  --input-bg: rgba(0, 0, 0, 0.03);
+  --shadow-card: rgba(0, 0, 0, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.05);
+  --nav-scrolled-bg: rgba(245, 245, 250, 0.88);
+  --scrollbar-track: #e0e0e8;
+}
+
+/* ── Reset & Base ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--accent-start), var(--accent-end));
+  border-radius: 4px;
+}
+
+/* ── Container ── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Section Utilities ── */
+.section {
+  padding: var(--section-pad-y) 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 16px auto 0;
+}
+
+/* ── Gradient text helper ── */
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Button ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--accent-gradient);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 30px rgba(0, 210, 255, 0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--tag-border);
+  border-radius: 50px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-start);
+  color: var(--accent-start);
+  transform: translateY(-2px);
+}
+
+/* ── Scroll Animation Classes ── */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration) var(--ease-out),
+    transform var(--duration) var(--ease-out);
+}
+
+.scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate.slide-left {
+  transform: translateX(-60px);
+}
+
+.scroll-animate.slide-left.in-view {
+  transform: translateX(0);
+}
+
+.scroll-animate.slide-right {
+  transform: translateX(60px);
+}
+
+.scroll-animate.slide-right.in-view {
+  transform: translateX(0);
+}
+
+.scroll-animate.scale-up {
+  transform: scale(0.85);
+}
+
+.scroll-animate.scale-up.in-view {
+  transform: scale(1);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  :root {
+    --section-pad-y: 80px;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(0, 210, 255, 0.25);
+  color: var(--text-primary);
+}

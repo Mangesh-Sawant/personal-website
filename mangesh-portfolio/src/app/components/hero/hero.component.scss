@@ -1,0 +1,522 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+}
+
+/* ── Animated Background ── */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-start);
+    top: -10%;
+    right: -5%;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-end);
+    bottom: -10%;
+    left: -5%;
+    animation-delay: -3s;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: #ff6b6b;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -5s;
+    opacity: 0.2;
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -30px) scale(1.05);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.95);
+    }
+}
+
+/* ── Day Mode Orb Adjustments ── */
+.hero-bg.day {
+    .orb-1 {
+        background: #60b4ff;
+        opacity: 0.25;
+    }
+
+    .orb-2 {
+        background: #a78bfa;
+        opacity: 0.2;
+    }
+
+    .orb-3 {
+        background: #fbbf24;
+        opacity: 0.15;
+    }
+}
+
+/* ── Night: Stars ── */
+.stars-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+// Scatter stars with varied positions and delays
+@for $i from 1 through 15 {
+    .star[data-i="#{$i}"] {
+        top: (7% * $i) - 5% + random(10) * 1%;
+        left: ((67 * $i) % 97) * 1%;
+        animation-delay: ($i * 0.3s);
+        width: if($i % 3==0, 4px, 2px);
+        height: if($i % 3==0, 4px, 2px);
+        opacity: if($i % 2==0, 0.8, 0.5);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+.shooting-star {
+    position: absolute;
+    top: 15%;
+    left: 70%;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 2px;
+    animation: shoot 4s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes shoot {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    15% {
+        opacity: 0;
+        transform: translate(-250px, 150px) rotate(-35deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-250px, 150px) rotate(-35deg);
+    }
+}
+
+/* ── Day: Sun & Clouds ── */
+.sun-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 80px;
+    height: 80px;
+}
+
+.sun-core {
+    position: absolute;
+    inset: 15px;
+    background: radial-gradient(circle, #ffd700, #ffa500);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.3);
+    animation: sun-pulse 3s ease-in-out infinite;
+}
+
+.sun-rays {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+            transparent 0deg,
+            rgba(255, 215, 0, 0.15) 10deg,
+            transparent 20deg,
+            transparent 30deg,
+            rgba(255, 215, 0, 0.15) 40deg,
+            transparent 50deg,
+            transparent 60deg,
+            rgba(255, 215, 0, 0.15) 70deg,
+            transparent 80deg,
+            transparent 90deg,
+            rgba(255, 215, 0, 0.15) 100deg,
+            transparent 110deg,
+            transparent 120deg,
+            rgba(255, 215, 0, 0.15) 130deg,
+            transparent 140deg,
+            transparent 150deg,
+            rgba(255, 215, 0, 0.15) 160deg,
+            transparent 170deg,
+            transparent 180deg,
+            rgba(255, 215, 0, 0.15) 190deg,
+            transparent 200deg,
+            transparent 210deg,
+            rgba(255, 215, 0, 0.15) 220deg,
+            transparent 230deg,
+            transparent 240deg,
+            rgba(255, 215, 0, 0.15) 250deg,
+            transparent 260deg,
+            transparent 270deg,
+            rgba(255, 215, 0, 0.15) 280deg,
+            transparent 290deg,
+            transparent 300deg,
+            rgba(255, 215, 0, 0.15) 310deg,
+            transparent 320deg,
+            transparent 330deg,
+            rgba(255, 215, 0, 0.15) 340deg,
+            transparent 350deg,
+            transparent 360deg);
+    transform: scale(2.5);
+    animation: rotate-rays 20s linear infinite;
+}
+
+@keyframes sun-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.3);
+    }
+
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 0 60px rgba(255, 215, 0, 0.6), 0 0 100px rgba(255, 165, 0, 0.4);
+    }
+}
+
+@keyframes rotate-rays {
+    from {
+        transform: scale(2.5) rotate(0deg);
+    }
+
+    to {
+        transform: scale(2.5) rotate(360deg);
+    }
+}
+
+/* Clouds */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    animation: drift linear infinite;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+    }
+
+    &::before {
+        width: 60%;
+        height: 130%;
+        top: -50%;
+        left: 20%;
+    }
+
+    &::after {
+        width: 45%;
+        height: 100%;
+        top: -30%;
+        right: 15%;
+    }
+}
+
+.cloud-1 {
+    width: 120px;
+    height: 36px;
+    top: 22%;
+    left: -150px;
+    animation-duration: 35s;
+}
+
+.cloud-2 {
+    width: 80px;
+    height: 24px;
+    top: 12%;
+    left: -100px;
+    animation-duration: 45s;
+    animation-delay: -15s;
+    opacity: 0.5;
+}
+
+.cloud-3 {
+    width: 100px;
+    height: 30px;
+    top: 32%;
+    left: -130px;
+    animation-duration: 40s;
+    animation-delay: -25s;
+    opacity: 0.4;
+}
+
+@keyframes drift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw + 200px));
+    }
+}
+
+/* ── Content ── */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(0, 210, 255, 0.08);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent-start);
+    margin-bottom: 32px;
+
+    .badge-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--success);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.3);
+    }
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 20px;
+
+    .accent {
+        color: var(--accent-start);
+        font-weight: 600;
+    }
+}
+
+.hero-description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+/* ── Stats ── */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border-subtle);
+}
+
+/* ── Scroll Indicator ── */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bobble 2s ease-in-out infinite;
+}
+
+.mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid var(--tag-border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.wheel {
+    width: 3px;
+    height: 8px;
+    background: var(--accent-start);
+    border-radius: 2px;
+    animation: scroll-wheel 2s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+@keyframes bobble {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(8px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-stats {
+        gap: 24px;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+}

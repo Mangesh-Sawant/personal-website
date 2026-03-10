@@ -1,0 +1,23 @@
+<section id="skills" class="section">
+    <div class="container">
+        <div class="section-header" appScrollAnimate>
+            <span class="section-label">Skills</span>
+            <h2 class="section-title">My Tech Stack</h2>
+            <p class="section-subtitle">Technologies and tools I work with daily</p>
+        </div>
+
+        <div class="skills-grid">
+            @for (cat of categories; track cat.title; let i = $index) {
+            <div class="skill-card" appScrollAnimate [animationDelay]="(i * 120) + 'ms'">
+                <div class="card-icon">{{ cat.icon }}</div>
+                <h3 class="card-title">{{ cat.title }}</h3>
+                <div class="skill-tags">
+                    @for (skill of cat.skills; track skill) {
+                    <span class="skill-tag">{{ skill }}</span>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</section>
