@@ -55,15 +55,16 @@
             </div>
 
             <!-- Contact Form -->
-            <form class="contact-form" appScrollAnimate animationDelay="200ms" (ngSubmit)="submitForm()">
+            <form #contactForm="ngForm" class="contact-form" appScrollAnimate animationDelay="200ms"
+                (ngSubmit)="submitForm($event)">
                 <div class="form-group">
                     <label for="name">Your Name</label>
-                    <input type="text" id="name" [(ngModel)]="formData.name" name="name" placeholder="John Doe"
-                        required />
+                    <input type="text" id="name" [(ngModel)]="formData.from_name" name="from_name"
+                        placeholder="John Doe" required />
                 </div>
                 <div class="form-group">
                     <label for="email">Your Email</label>
-                    <input type="email" id="email" [(ngModel)]="formData.email" name="email"
+                    <input type="email" id="email" [(ngModel)]="formData.reply_to" name="reply_to"
                         placeholder="john@example.com" required />
                 </div>
                 <div class="form-group">
@@ -71,15 +72,31 @@
                     <textarea id="message" [(ngModel)]="formData.message" name="message" rows="5"
                         placeholder="Tell me about your project..." required></textarea>
                 </div>
-                <button type="submit" class="btn-primary">
+                <button type="submit" class="btn-primary" [disabled]="isSubmitting || contactForm.invalid">
+                    @if (!isSubmitting) {
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13" />
                         <polygon points="22 2 15 22 11 13 2 9 22 2" />
                     </svg>
-                    Send Message
+                    }
+                    @if (isSubmitting) {
+                    <span class="spinner"></span>
+                    }
+                    {{ isSubmitting ? 'Sending...' : 'Send Message' }}
                 </button>
+                @if (submitStatus === 'error') {
+                <p class="error-message">Failed to send message. Please try again.</p>
+                }
             </form>
         </div>
     </div>
 </section>
+
+@if (showLottie) {
+<div class="lottie-overlay">
+    <div class="lottie-container">
+        <ng-lottie width="100%" height="100%" [options]="options" (complete)="onAnimationComplete()"></ng-lottie>
+    </div>
+</div>
+}
